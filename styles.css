@@ -1,0 +1,314 @@
+/* Generales: Reseteo de márgenes y paddings para evitar diferencias entre navegadores */
+* {
+    box-sizing: border-box;
+    /* Permite que el padding no afecte el ancho total de un elemento */
+    margin: 0;
+    padding: 0;
+}
+
+/* Configuraciones aplicadas a toda la página por defecto */
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f0f4f8;
+    /* Fondo blanco azulado sutil del exterior */
+    padding: 20px;
+}
+
+/* Contenedor central principal de todo el contenido */
+.container {
+    max-width: 1200px;
+    /* Evita que la página crezca infinitamente en monitores anchos */
+    margin: 0 auto;
+    /* Centra el contenedor horizontalmente usando auto en ambos lados */
+    border: 2px solid #0f4c81;
+    /* Borde principal azul */
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    /* Sombra ligera para crear sensación de elevación */
+}
+
+/* == COMPONENTES COMPARTIDOS == */
+/* Placeholders de imagen cuadrados: Usados para simular imágenes y mostrar los íconos */
+.square-placeholder {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #0f4c81;
+    display: flex;
+    /* Flexbox permite centrar el ícono perfectamente aquí */
+    align-items: center;
+    /* Centrado vertical dentro del Flexbox */
+    justify-content: center;
+    /* Centrado horizontal dentro del Flexbox */
+    background-color: #e6f0fa;
+    color: #0f4c81;
+    font-size: 55px;
+    /* Define el tamaño visual de los íconos de FontAwesome */
+}
+
+/* Redimensionando los contenedores de íconos específicamente dentro de las tarjetas individuales */
+.resource-item .square-placeholder {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    /* Propiedad Flex que evita que los íconos se encojan de tamaño si hay mucho texto al lado */
+    font-size: 45px;
+}
+
+/* == ENCABEZADO (Header) == */
+.header {
+    display: flex;
+    justify-content: space-between;
+    /* Separa los logos hacia la izquierda al máximo, y el menú a la derecha */
+    align-items: flex-end;
+    /* Alinea los elementos al nivel base inferior del encabezado */
+    padding: 20px 40px;
+    border-bottom: 2px solid #0f4c81;
+    background-color: #0f4c81;
+    /* Tema Azul oscuro principal */
+    color: #ffffff;
+}
+
+/* Grupo contenedor de logos colocados lado a lado, separados equitativamente */
+.header-logos {
+    display: flex;
+    gap: 40px;
+    /* Separación de 40px entre el contenedor del logo ITVO y el de Informática */
+}
+
+/* Configuración de cada logo de forma individual (la imagen arriba de su texto descriptivo) */
+.logo {
+    display: flex;
+    flex-direction: column;
+    /* Apila el texto un renglón abajo de la imagen */
+    align-items: center;
+    /* Asegura que el texto permanezca centrado respecto al logo */
+    gap: 5px;
+    text-align: center;
+}
+
+.logo span {
+    font-size: 16px;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+/* Ajuste al tamaño máximo de las imágenes reales para estandarizarlas */
+.logo-img {
+    height: 50px;
+    object-fit: contain;
+    /* Conserva las proporciones reales de la imagen sin deformarla */
+    background-color: #ffffff;
+    /* Fija un fondo blanco extra en caso de que alguna imagen posea fondo transparente gris */
+    border-radius: 4px;
+    /* Suaviza minimamente las esquinas de los logos */
+    padding: 3px;
+}
+
+/* Contenedor del menú de navegación */
+.header-nav {
+    display: flex;
+    gap: 30px;
+    /* Espacio horizontal que separa a cada enlace */
+    margin-bottom: 10px;
+    /* Ajuste visual que baja un poco los enlaces */
+}
+
+/* Estilizamos todos los enlaces de ancla (<a>) en la cabecera */
+.header-nav a {
+    text-decoration: none;
+    /* Elimina la línea natural de subrayado que acompaña por defecto un Link */
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s;
+    /* Crea un efecto visual de transición suave de 0.3 segundos sobre el color */
+}
+
+.header-nav a:hover {
+    color: #4caf50;
+    /* Cambia a nuestro color "Acento Verde" unicamente al pasar el ratón (estado Hover) */
+}
+
+/* == SECCIÓN HERO (Sección Principal superior bajo cabecera) == */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    /* Arroja el Título a la izquierda, la imagen a la derecha */
+    align-items: center;
+    /* Mantiene ambos elementos alineados en una linea central invisible */
+    padding: 40px;
+    border-bottom: 2px solid #0f4c81;
+    background-color: #ffffff;
+}
+
+.hero-title {
+    font-size: 38px;
+    font-weight: bold;
+    color: #0f4c81;
+}
+
+.hero-image .square-placeholder {
+    background-color: #4caf50;
+    /* Acento verde específico aplicado únicamente a la imagen de presentación hero */
+    color: #ffffff;
+    border-color: #4caf50;
+    /* Borde verde que empareja con el color de fondo */
+}
+
+/* == SECCIÓN: DESCRIPCIÓN PRINCIPAL == */
+.main-description {
+    padding: 30px 40px;
+    border-bottom: 2px solid #0f4c81;
+    background-color: #e6f0fa;
+    border-left: 6px solid #e53935;
+    /* Detalle de acento ROJO que pinta una línea gruesa vertical a la izquierda */
+}
+
+.main-description p {
+    font-size: 18px;
+    color: #333;
+    line-height: 1.6;
+    /* Mejora enormemente la legibilidad del texto separando verticalmente la anchura los renglones */
+}
+
+/* == SECCIÓN: CUADRÍCULA DE RECURSOS (2 columnas) == */
+/* Utiliza CSS Grid, que es excelente para dividir áreas de manera matemática fácil */
+.resources-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Crea exactamente dos columnas de 1 FRACCIÓN de ancho repetidas (es decir 50% 50%) */
+}
+
+/* Estilo que cada "curso" hereda de manera individual */
+.resource-item {
+    display: flex;
+    align-items: center;
+    /* Alineación del logo del curso con respecto al texto dentro de esta pequeña tarjeta */
+    gap: 20px;
+    padding: 40px;
+    border-bottom: 2px solid #0f4c81;
+    /* Borde que marca la base de cada tarjeta en el diseño de dos columnas */
+    border-right: 2px solid #0f4c81;
+    /* Borde a la derecha que simula la celda separándolos a la mitad de la columna */
+    background-color: #ffffff;
+    transition: background-color 0.3s;
+    /* Transición nuevamente para efecto estético con el ratón */
+}
+
+.resource-item:hover {
+    background-color: #f5f8fc;
+    /* Ligero oscurecimiento de fondo que indica interactividad con el ratón */
+}
+
+/* Regla muy importante: Selecciona los elementos PARES de la cuadrícula (el 2do, 4to, 6to) y LES ELIMINA el borde derecho, para no hacer una linea al tope del borde derecho de todo el documento */
+.resource-item:nth-child(even) {
+    border-right: none;
+}
+
+/* Similarmente a lo anterior, selecciona a los últimos 2 elementos de abajo y les elimina el borde inferior para no crear un doble borde chocando con el footer directamente */
+.resource-item:nth-last-child(-n+2) {
+    border-bottom: none;
+}
+
+.resource-item .course-title {
+    font-weight: bold;
+    font-size: 20px;
+    color: #0f4c81;
+    margin-bottom: 6px;
+    /* Alejamiento natural entre el título de tecnología y el texto que describe esa tecnología */
+}
+
+.resource-item .course-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* == PIE DE PÁGINA (Footer) == */
+.footer {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    /* Centra con precisión el bloque de íconos sociales usando el flexbox hacia en medio de todo */
+    align-items: center;
+    border-top: 2px solid #0f4c81;
+    background-color: #0f4c81;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+/* Efectos elaborados de las redes sociales para transformarlos de un enlace a un botón circular */
+.social-icons a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 20px;
+    width: 40px;
+    /* Al fijarle mismas dimensiones como ancho y altura se crea un cuadrado perfecto */
+    height: 40px;
+    border: 2px solid #ffffff;
+    /* Borde exterior circular sólido de color blanco */
+    border-radius: 50%;
+    /* La magia ocurre aquí: 50% obliga a sus esquinas cuadras a unirse, creando un circulo */
+    display: flex;
+    align-items: center;
+    /* Centra de manera absoluta el logotipo de ejemplo en facebook en su circulo contenedor y = f = */
+    justify-content: center;
+    transition: all 0.3s;
+    /* Crea suave transición general animada */
+}
+
+.social-icons a:hover {
+    background-color: #e53935;
+    /* El fondo cambiará progresivamente al color Rojo de acento */
+    border-color: #e53935;
+    /* El borde también para uniformidad visual de estado "click" */
+}
+
+/* == RESPONSIVE DESIGN (Media Queries - PANTALLAS MÓVILES) == */
+/* Las siguientes reglas CSS sobreescriben a las anteriores, PERO SOLO actúan cuando el usuario ve el sitio desde una ventana que mide 800 pixeles de ancho o menor (como celulares o vista partida) */
+@media screen and (max-width: 800px) {
+
+    /* El comportamiento Flex principal en el header cambia de estar alineado horizontal (row en inglés) a ser vertical (column). De este modo, los logos taclean la parte de encima, y el menú rompe la línea pasándose hacia abajo */
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        /* Los elementos dejan de separarse para simplemente agrupar hacia el tope izquierdo */
+        gap: 25px;
+    }
+
+    .header-nav {
+        margin-bottom: 0;
+    }
+
+    /* Ocurre el mismo cambio en el Hero a distribución vertical empujando el logo abajo del Título */
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    /* Modificación de Grid principal; cancela las resoluciones de diseño ancho en columnas, volviéndolo 1 fila en vertical completa y colapsable (`1fr`) */
+    .resources-grid {
+        grid-template-columns: 1fr;
+        /* Ahora cada tarjeta tomará todo el ancho de línea en móviles */
+    }
+
+    /* Debido al cambio de columnas, los bordes en el CSS original ya no son necesarios correctmente alineables en teléfonos. */
+    .resource-item {
+        border-right: none;
+        /* Anulamos borde derecho inútil */
+        border-bottom: 2px solid #0f4c81 !important;
+        /* Fuerza a TODOS a poseer un borde inferior usando !important para dar prioridad */
+        padding: 30px 20px;
+        /* Reduce un poco el espacio interno permitiendo que el texto quepa en el celular */
+    }
+
+    /* Para que el último ítem de recursos pase sin bordes sobre el Footer. */
+    .resource-item:last-child {
+        border-bottom: none !important;
+    }
+}

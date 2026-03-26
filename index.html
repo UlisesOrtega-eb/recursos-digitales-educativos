@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Configuración para asegurar que el diseño se adapte al ancho del dispositivo (Responsive Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos Digitales Educativos</title>
+    <!-- Enlace al archivo de estilos CSS externo donde definimos los colores y las posiciones -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Importación de FontAwesome para utilizar los íconos de los lenguajes de programación -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Contenedor principal para centrar el contenido y darle un ancho máximo en pantallas grandes -->
+    <div class="container">
+
+        <!-- Encabezado de la página: Contiene los logos a la izquierda y el menú de navegación a la derecha -->
+        <header class="header">
+            <!-- Agrupación de logos utilizando Flexbox para organizarlos lado a lado -->
+            <div class="header-logos">
+                <div class="logo">
+                    <img src="logo itvo.png" alt="Logo ITVO" class="logo-img">
+                    <span>Logo<br>ITVO</span>
+                </div>
+                <div class="logo">
+                    <img src="logo informatica.jpeg" alt="Logo Informática" class="logo-img">
+                    <span>Logo<br>Informatica</span>
+                </div>
+            </div>
+
+            <!-- Menú de navegación principal-->
+            <nav class="header-nav">
+                <a href="https://voaxaca.tecnm.mx/" target="_blank">Quienes somos</a>
+                <a href="https://voaxaca.tecnm.mx/" target="_blank">Contacto</a>
+            </nav>
+        </header>
+
+        <!-- Sección Principal (Hero): Muestra el título principal y un ícono representativo destacado -->
+        <section class="hero">
+            <h1 class="hero-title">Recursos digitales educativos</h1>
+            <div class="hero-image">
+                <!-- Se utiliza la clase .square-placeholder para mantener el diseño cuadrado solicitado -->
+                <div class="square-placeholder">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-description">
+            <p>Descubre nuestra amplia variedad de recursos digitales educativos gratuitos. Aprende desarrollo web,
+                bases de datos y programación con cursos interactivos, actualizados y diseñados para estudiantes del
+                ITVO y la comunidad de informática.</p>
+        </section>
+
+        <!-- Cuadrícula de Recursos: Suelta la información principal usando CSS Grid. Entrará en juego el @media query para hacerla de 1 columna en móviles -->
+        <section class="resources-grid">
+
+            <!-- Artículo individual: Cada recurso está estructurado en un ícono a la izquierda y texto a la derecha -->
+            <article class="resource-item">
+                <div class="square-placeholder" style="color: #e34f26;"><i class="fab fa-html5"></i></div>
+                <div>
+                    <h3 class="course-title">Curso de HTML5</h3>
+                    <p class="course-desc">Aprende a estructurar páginas web desde cero con las etiquetas más modernas y
+                        de manera semántica.</p>
+                </div>
+            </article>
+
+            <article class="resource-item">
+                <!-- Ícono de FontAwesome de CSS3 con su color representativo -->
+                <div class="square-placeholder" style="color: #1572B6;"><i class="fab fa-css3-alt"></i></div>
+                <div>
+                    <h3 class="course-title">Curso de CSS3</h3>
+                    <p class="course-desc">Domina el diseño y estilos en la web usando Flexbox, Grid y creando
+                        animaciones asombrosas.</p>
+                </div>
+            </article>
+
+            <article class="resource-item">
+                <div class="square-placeholder" style="color: #F7DF1E;"><i class="fab fa-js"></i></div>
+                <div>
+                    <h3 class="course-title">Curso de JavaScript</h3>
+                    <p class="course-desc">Agrega interactividad y lógica a tus proyectos, desde fundamentos básicos
+                        hasta ECMAScript moderno.</p>
+                </div>
+            </article>
+
+            <article class="resource-item">
+                <div class="square-placeholder" style="color: #777BB4;"><i class="fab fa-php"></i></div>
+                <div>
+                    <h3 class="course-title">Curso de PHP</h3>
+                    <p class="course-desc">Desarrolla potentes aplicaciones dinámicas en el servidor y conecta tus
+                        sitios web con bases de datos.</p>
+                </div>
+            </article>
+
+            <article class="resource-item">
+                <div class="square-placeholder" style="color: #4479A1;"><i class="fas fa-database"></i></div>
+                <div>
+                    <h3 class="course-title">Curso de MySQL</h3>
+                    <p class="course-desc">Diseña y administra bases de datos relacionales, realizando consultas
+                        eficientes e integrándolas a tus apps.</p>
+                </div>
+            </article>
+
+            <article class="resource-item">
+                <div class="square-placeholder" style="color: #61DAFB;"><i class="fab fa-react"></i></div>
+                <div>
+                    <h3 class="course-title">Curso de React</h3>
+                    <p class="course-desc">Crea interfaces de usuario modernas, interactivas y componentes reutilizables
+                        con la librería líder.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Pie de página: Contiene enlaces a redes sociales y se posiciona siempre al final del contenedor -->
+        <footer class="footer">
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
